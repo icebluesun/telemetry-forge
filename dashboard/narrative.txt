@@ -1,9 +1,9 @@
 Platform Health Summary:
-- DAU: 291
-- Requests: 1,052
-- Error Rate: 7.41%
-- Avg Latency: 22.5ms
-- P95 Latency: 66.0ms
-Error rate is above the 5.0% critical threshold; immediate attention required.
 
-[source: template fallback, Gemini status 503]
+API platform health is currently critical with an overall error rate of 7.26 percent across 1,473 requests and 415 daily active users. This represents a slight improvement from the previous day's error rate of 7.96 percent across 1,444 requests and 341 daily active users, though performance remains well above the critical threshold of 5.0 percent. Average latency is holding steady at 22.9 milliseconds with a p95 of 66.0 milliseconds, alongside 1,608,487 tokens processed and a 2.78 percent rate-limited request volume.
+
+Issues are heavily concentrated in specific areas, led by the chat endpoint at an 8.11 percent error rate and a p95 of 99.1 milliseconds, closely followed by embeddings at 7.98 percent and completions at 6.75 percent. Geographically, us-west and us-east are experiencing the highest failure rates at 9.74 percent and 8.27 percent respectively, while enterprise tier users are severely impacted with an 11.11 percent error rate and an elevated p95 latency of 182.6 milliseconds. The primary failure drivers are InternalServerError and TimeoutError at 24 occurrences each, followed by RateLimitError at 21, APIError at 18, and AuthenticationError at 11, pointing to backend instability and capacity exhaustion under load.
+
+The most urgent action is to immediately investigate and stabilize the backend infrastructure causing the spikes in InternalServerErrors and Timeouts, particularly in the us-west and us-east regions. Second, address the disproportionate failure rate and high 182.6 millisecond p95 latency affecting enterprise tier users on the chat endpoint to protect key customer experiences. Finally, review rate-limiting policies and resource allocation to alleviate the underlying pressure driving the 2.78 percent rate-limited traffic and associated RateLimitErrors.
+
+[source: LLM gemini-3.5-flash-lite]
