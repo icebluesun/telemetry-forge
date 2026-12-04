@@ -1,9 +1,9 @@
 Platform Health Summary:
+- DAU: 291
+- Requests: 1,052
+- Error Rate: 7.41%
+- Avg Latency: 22.5ms
+- P95 Latency: 66.0ms
+Error rate is above the 5.0% critical threshold; immediate attention required.
 
-Platform health is currently in a critical state with an error rate of 9.54% across 409 requests from 118 DAU on December 4, 2026. This represents a performance degradation compared to the previous day on December 3, 2026, when the platform handled 1,444 requests from 341 DAU with a 7.96% error rate. Average latency remained relatively stable at 22.0ms compared to 23.7ms previously, while p95 latency rose slightly to 72.5ms from 67.9ms, alongside a 3.91% rate-limiting rate and 431,116 processed tokens.
-
-Errors are heavily concentrated in the chat endpoint, which experienced a 13.16% error rate and a p95 latency of 111.7ms out of 114 requests, while completions, classify, and embeddings all suffered elevated error rates between 7.37% and 8.75%. Geographically and across user tiers, issues remained widespread, led by us-east at 10.43% errors and free tier users at 10.13% errors, with enterprise users still seeing 6.25% errors. The dominant failure modes were led by 12 TimeoutErrors, 9 RateLimitErrors, and 7 InternalServerErrors, strongly pointing toward downstream capacity exhaustion and upstream timeout thresholds being breached under load.
-
-The most urgent action is to immediately investigate and mitigate downstream latency and timeout bottlenecks affecting the chat endpoint in us-east and free tier traffic. Second, scaling up capacity or tightening fair-use enforcement is required to address the 9 RateLimitErrors and ongoing rate-limiting spikes. Finally, incident response teams must audit the internal server errors and invalid request handlers to stabilize baseline reliability across all remaining regions and model endpoints.
-
-[source: LLM gemini-3.5-flash-lite]
+[source: template fallback, Gemini status 503]
