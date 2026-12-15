@@ -1,9 +1,9 @@
 Platform Health Summary:
 
-The API platform is operating in a critical state with an overall error rate of 7.67% across 43,430 requests and 137 DAU on December 14, 2026. This represents a continuation of poor stability compared to the previous day on December 13, where the error rate was 7.26% across 1,474 requests and 404 DAU, accompanied by an increase in average latency from 23.9ms to 26.9ms and p95 latency from 66.4ms to 69.8ms.
+The API platform is operating in a critical state with an overall error rate of 8.84% across 181 requests and 63 daily active users on December 15, 2026. This represents an increase in error rate compared to December 14, where errors stood at 7.68% across 1,458 requests and 369 daily active users, though average latency improved from 25.5ms to 18.4ms with a p95 of 60.8ms. 
 
-Failures are heavily concentrated in the completions and chat endpoints, which recorded error rates of 9.26% and 8.03% respectively, while eu-west and us-west regions suffered the highest regional error rates at 9.3% and 8.2%. Pro tier users experienced the worst impact with a 10.53% error rate, driven primarily by nine instances of InvalidRequestError, eight InternalServerError events, and six TimeoutErrors alongside 2.56% of traffic being rate-limited.
+Issues are heavily concentrated in the ap-southeast region with a 21.43% error rate, alongside the /v1/classify and /v1/chat endpoints showing error rates of 15.38% and 12.96% respectively. Enterprise and pro user tiers are experiencing disproportionate impacts at 20.0% and 13.51% error rates, driven primarily by 5 TimeoutErrors, 3 InternalServerErrors, and 3 InvalidRequestErrors. 
 
-Immediate remediation should focus on investigating the root cause of the InternalServerError and TimeoutError spikes affecting the eu-west region and completions endpoint. Second, engineering must address the validation logic causing InvalidRequestErrors predominantly impacting pro tier users. Finally, capacity planning adjustments are needed to mitigate the rate limiting currently affecting 2.56% of platform traffic.
+Immediate remediation should begin with investigating backend timeout drivers in the ap-southeast region and addressing the performance degradation on /v1/classify and /v1/chat endpoints. Following regional and endpoint stabilization, engineering needs to audit the internal server errors affecting enterprise and pro tiers to restore service level agreements.
 
 [source: LLM gemini-3.5-flash-lite]
