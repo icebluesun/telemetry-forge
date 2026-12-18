@@ -1,9 +1,9 @@
 Platform Health Summary:
+- DAU: 344
+- Requests: 1,132
+- Error Rate: 6.89%
+- Avg Latency: 22.0ms
+- P95 Latency: 58.2ms
+Error rate is above the 5.0% critical threshold; immediate attention required.
 
-The API platform remains in a critical state of health for December 18, 2026, with an overall error rate of 6.91 percent across 651 total requests and 204 daily active users, showing a slight improvement from the previous day's error rate of 7.12 percent across 1,586 requests and 510 daily active users. Average latency held steady at 22.4 milliseconds compared to 23.2 milliseconds the day prior, alongside a p95 latency of 59.1 milliseconds, 2.3 percent rate-limited requests, and 715,058 processed tokens.
-
-Operational failures are heavily concentrated in specific segments, led by the enterprise user tier experiencing a severe 28.0 percent error rate and a 221.5 millisecond p95 latency, while pro users saw 8.97 percent errors and free users saw 5.11 percent. Geographically, us-west and us-east bore the brunt with 9.3 percent and 8.43 percent error rates respectively, while the chat endpoint struggled most among endpoints with an 8.12 percent error rate and an 86.9 millisecond p95 latency. The primary error drivers were InternalServerError and TimeoutError with 11 occurrences each, closely followed by 8 AuthenticationErrors, 6 APIErrors, and 6 RateLimitErrors, suggesting backend saturation and timeout issues are disproportionately impacting high-value enterprise traffic in North American regions.
-
-Immediate remediation must focus on investigating the root cause of timeouts and internal server errors targeting enterprise-tier requests, particularly on the chat endpoint in the us-west and us-east regions. Following that, engineering needs to address the authentication and general API errors contributing to the high failure rates, and review capacity planning for the chat endpoint to bring the platform back below the 2.0 percent healthy error rate threshold.
-
-[source: LLM gemini-3.5-flash-lite]
+[source: template fallback, Gemini status 503]
