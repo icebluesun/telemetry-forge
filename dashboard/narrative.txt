@@ -1,9 +1,9 @@
 Platform Health Summary:
-- DAU: 254
-- Requests: 848
-- Error Rate: 6.37%
-- Avg Latency: 22.7ms
-- P95 Latency: 61.2ms
-Error rate is above the 5.0% critical threshold; immediate attention required.
 
-[source: template fallback, Gemini status 503]
+The API platform remains in a critical state with an overall error rate of 6.4 percent on December 30, virtually unchanged from 6.54 percent the previous day. Daily active users dropped from 468 to 387, alongside a decrease in total requests from 1,530 to 1,296, while average latency held steady at 23.0 milliseconds with a p95 of 62.3 milliseconds across 1,436,985 processed tokens.
+
+Failures are heavily concentrated in the enterprise user tier, which suffered a severe 19.61 percent error rate and a high p95 latency of 220.8 milliseconds, followed by pro users at 7.84 percent. Regionally, us-west and us-east bore the brunt of the instability with error rates of 9.76 percent and 8.4 percent respectively, while ap-southeast remained exceptionally healthy at 0.92 percent. Endpoint performance degraded across core routes led by embeddings at 7.17 percent and chat at 6.91 percent errors. The top failure drivers, InternalServerError, APIError, and TimeoutError, point toward underlying backend stability and timeout issues rather than simple client misconfigurations.
+
+Immediate mitigation efforts must prioritize stabilizing the us-west and us-east regions and investigating infrastructure bottlenecks impacting enterprise tier traffic and embeddings endpoints. Engineering should immediately audit backend service capacity to address the clustering of InternalServerError and TimeoutError incidents. Finally, platform teams need to review rate-limiting mechanics, which impacted 2.31 percent of requests, to ensure they are not compounding the timeout failures seen in high-latency tiers.
+
+[source: LLM gemini-3.5-flash-lite]
